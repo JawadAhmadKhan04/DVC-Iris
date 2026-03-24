@@ -1,0 +1,72 @@
+schema: '2.0'
+stages:
+  activate_environment:
+    cmd: source venv/bin/activate
+  get_data:
+    cmd: venv/bin/python src/get_data.py
+    deps:
+    - path: src/get_data.py
+      hash: md5
+      md5: 8657496039496e50f10aebc8770a97ae
+      size: 327
+    outs:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+  preprocess_data:
+    cmd: venv/bin/python src/preprocess_data.py
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 4d301abed5efe50eccda350cde38e0eb
+      size: 2777
+    - path: src/preprocess_data.py
+      hash: md5
+      md5: 0547e2ca85c0ee98ddc07b0200d8dc60
+      size: 448
+    outs:
+    - path: data/processed/iris.csv
+      hash: md5
+      md5: cc22c918114d1df54c554ee288625fd9
+      size: 2759
+  feature_engineering:
+    cmd: venv/bin/python src/feature_engineering.py
+    deps:
+    - path: data/processed/iris.csv
+      hash: md5
+      md5: cc22c918114d1df54c554ee288625fd9
+      size: 2759
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 9bda275971f0146846ece1d67b91ce0d
+      size: 853
+    outs:
+    - path: data/features/iris.csv
+      hash: md5
+      md5: 50c9258914ccd06f186df9c8721ca5b7
+      size: 8600
+  train_model:
+    cmd: venv/bin/python src/train_model.py
+    deps:
+    - path: data/features/iris.csv
+      hash: md5
+      md5: 50c9258914ccd06f186df9c8721ca5b7
+      size: 8600
+    - path: model_params.yaml
+      hash: md5
+      md5: 1c7859554c0df3ae690c6b8f80d28680
+      size: 124
+    - path: src/train_model.py
+      hash: md5
+      md5: 4aa2b946e514a7ab43c5a0736435ad86
+      size: 1153
+    outs:
+    - path: data/metrics/iris_metrics.json
+      hash: md5
+      md5: 9a0379eaa11dd7b9e9995a62a5f21656
+      size: 17
+    - path: models/iris_model.pkl
+      hash: md5
+      md5: 206856ec5ffc938367d9ba28d8e02c0e
+      size: 1102
